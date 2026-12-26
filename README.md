@@ -2,7 +2,15 @@
 
 自用纯分流规则集仓库，适配 **Loon**、**FlClash（Mihomo / Clash Meta）** 与 **OpenWrt PassWall 1 & 2**。
 
-> **安全声明**：本仓库**仅包含纯域名/IP 分流规则**，不包含任何服务器 IP、UUID、公钥、密码或代理节点信息，可放心公开托管并供客户端免鉴权自动订阅更新。
+> **安全声明**：本仓库**仅包含纯域名/IP 分流规则与无真实节点的脱敏配置模板**，不包含任何服务器真实 IP、UUID、公钥、密码、MitM 证书私钥、家庭 Wi-Fi 名称或个人银行规则，可放心公开托管并免鉴权拉取更新。
+
+## 无节点配置模板（可直接下载后在本机填入节点）
+
+| 客户端 | 模板文件 | Raw 下载地址 | 包含内容 |
+| :--- | :--- | :--- | :--- |
+| **Loon** | [`templates/loon.conf`](templates/loon.conf) | `https://raw.githubusercontent.com/jqyangDaz/proxy-rules/main/templates/loon.conf` | `[General]` + SSID 场景/手动策略组 + 13 条远程规则（自建 + iKeLee 互补）+ 9 个常用插件（零真实节点/零证书私钥） |
+| **FlClash / Mihomo** | [`templates/flclash.yaml`](templates/flclash.yaml) | `https://raw.githubusercontent.com/jqyangDaz/proxy-rules/main/templates/flclash.yaml` | DNS 防阻断 + Sniffer + 5 个策略组 + 7 个 `rule-providers` 自动经代理更新（零真实节点） |
+| **PassWall 1 & 2** | [`templates/passwall-guide.md`](templates/passwall-guide.md) | `https://raw.githubusercontent.com/jqyangDaz/proxy-rules/main/templates/passwall-guide.md` | PassWall 1 & 2 分流规则映射表与 LuCI 配置步骤（零节点链接） |
 
 ## 规则匹配优先级（1 → 8）
 

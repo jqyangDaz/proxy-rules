@@ -1,0 +1,255 @@
+# =====================================================================
+# FlClash (Mihomo / Clash Meta) 无节点脱敏配置模板（可直接托管公开仓库）
+# - 规则来源: https://github.com/jqyangDaz/proxy-rules (mihomo/*.yaml)
+# - ⚠️ 本模板不含任何真实节点凭证或个人银行规则
+# - 使用方法: 导入 FlClash 后，仅需替换 proxies 下的 5 个占位节点（保持 name 不变）即可生效
+# =====================================================================
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  respect-rules: true
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "localhost.ptlogin2.qq.com"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "time.*.com"
+    - "time.*.apple.com"
+    - "ntp.*.com"
+    - "*.push.apple.com"
+    - "captive.apple.com"
+    - "+.icloud.com"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  direct-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  nameserver:
+    - https://doh.pub/dns-query#DIRECT
+    - https://dns.alidns.com/dns-query#DIRECT
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+
+proxies:
+  # ⚠️ 占位节点（不含任何真实凭证）：请在本机替换为真实节点参数，保持 name 一致即可
+  - name: "GCP-US-🇺🇸-Reality"
+    type: vless
+    server: "127.0.0.1"
+    port: 443
+    uuid: "00000000-0000-0000-0000-000000000001"
+    network: tcp
+    udp: true
+    tls: true
+    servername: "www.apple.com"
+    client-fingerprint: chrome
+    flow: xtls-rprx-vision
+    packet-encoding: xudp
+    reality-opts:
+      public-key: "REPLACE_WITH_US_PUBLIC_KEY"
+      short-id: "00000001"
+
+  - name: "GCP-JP-🇯🇵-Reality"
+    type: vless
+    server: "127.0.0.1"
+    port: 443
+    uuid: "00000000-0000-0000-0000-000000000002"
+    network: tcp
+    udp: true
+    tls: true
+    servername: "www.apple.com"
+    client-fingerprint: chrome
+    flow: xtls-rprx-vision
+    packet-encoding: xudp
+    reality-opts:
+      public-key: "REPLACE_WITH_JP_PUBLIC_KEY"
+      short-id: "00000002"
+
+  - name: "GCP-US-🇺🇸-Hy2"
+    type: hysteria2
+    server: "127.0.0.1"
+    port: 34433
+    password: "REPLACE_WITH_US_HY2_PASSWORD"
+    sni: "www.bing.com"
+    skip-cert-verify: true
+    alpn:
+      - h3
+
+  - name: "GCP-JP-🇯🇵-Hy2"
+    type: hysteria2
+    server: "127.0.0.1"
+    port: 34433
+    password: "REPLACE_WITH_JP_HY2_PASSWORD"
+    sni: "www.bing.com"
+    skip-cert-verify: true
+    alpn:
+      - h3
+
+  - name: "瑞典🇸🇪"
+    type: vless
+    server: "127.0.0.1"
+    port: 443
+    uuid: "00000000-0000-0000-0000-000000000003"
+    network: tcp
+    udp: true
+    tls: true
+    servername: "www.apple.com"
+    client-fingerprint: chrome
+    flow: xtls-rprx-vision
+    packet-encoding: xudp
+    reality-opts:
+      public-key: "REPLACE_WITH_SE_PUBLIC_KEY"
+      short-id: "00000003"
+
+proxy-groups:
+  - name: "🚀 默认代理"
+    type: select
+    proxies:
+      - "GCP-US-🇺🇸-Reality"
+      - "GCP-JP-🇯🇵-Reality"
+      - "GCP-US-🇺🇸-Hy2"
+      - "GCP-JP-🇯🇵-Hy2"
+      - "瑞典🇸🇪"
+      - DIRECT
+
+  - name: "🤖 AI 服务"
+    type: select
+    proxies:
+      - "GCP-US-🇺🇸-Reality"
+      - "GCP-US-🇺🇸-Hy2"
+      - "GCP-JP-🇯🇵-Reality"
+      - "GCP-JP-🇯🇵-Hy2"
+      - DIRECT
+
+  - name: "🎬 视频流媒体"
+    type: select
+    proxies:
+      - "瑞典🇸🇪"
+      - "GCP-US-🇺🇸-Reality"
+      - "GCP-JP-🇯🇵-Reality"
+      - DIRECT
+
+  - name: "🇯🇵 日本网站"
+    type: select
+    proxies:
+      - "GCP-JP-🇯🇵-Reality"
+      - "GCP-JP-🇯🇵-Hy2"
+      - "GCP-US-🇺🇸-Reality"
+      - DIRECT
+
+  - name: "🛑 广告拦截"
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+
+rule-providers:
+  lan_private:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/jqyangDaz/proxy-rules/main/mihomo/lan_private.yaml"
+    path: ./ruleset/proxy-rules/lan_private.yaml
+    interval: 86400
+    proxy: "🚀 默认代理"
+
+  ad_block:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/jqyangDaz/proxy-rules/main/mihomo/ad_block.yaml"
+    path: ./ruleset/proxy-rules/ad_block.yaml
+    interval: 86400
+    proxy: "🚀 默认代理"
+
+  ai_us:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/jqyangDaz/proxy-rules/main/mihomo/ai_us.yaml"
+    path: ./ruleset/proxy-rules/ai_us.yaml
+    interval: 86400
+    proxy: "🚀 默认代理"
+
+  video_se:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/jqyangDaz/proxy-rules/main/mihomo/video_se.yaml"
+    path: ./ruleset/proxy-rules/video_se.yaml
+    interval: 86400
+    proxy: "🚀 默认代理"
+
+  japan_jp:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/jqyangDaz/proxy-rules/main/mihomo/japan_jp.yaml"
+    path: ./ruleset/proxy-rules/japan_jp.yaml
+    interval: 86400
+    proxy: "🚀 默认代理"
+
+  direct_apple_ms:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/jqyangDaz/proxy-rules/main/mihomo/direct_apple_ms.yaml"
+    path: ./ruleset/proxy-rules/direct_apple_ms.yaml
+    interval: 86400
+    proxy: "🚀 默认代理"
+
+  direct_cn:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/jqyangDaz/proxy-rules/main/mihomo/direct_cn.yaml"
+    path: ./ruleset/proxy-rules/direct_cn.yaml
+    interval: 86400
+    proxy: "🚀 默认代理"
+
+rules:
+  - RULE-SET,lan_private,DIRECT
+  # 可在此处添加仅保存在本机的私有规则（如银行/券商直连，勿上传公开仓库）
+  # - DOMAIN-SUFFIX,example-bank.com,DIRECT
+  - RULE-SET,ad_block,🛑 广告拦截
+  - RULE-SET,ai_us,🤖 AI 服务
+  - RULE-SET,video_se,🎬 视频流媒体
+  - RULE-SET,japan_jp,🇯🇵 日本网站
+  - RULE-SET,direct_apple_ms,DIRECT
+  - RULE-SET,direct_cn,DIRECT
+  - MATCH,🚀 默认代理

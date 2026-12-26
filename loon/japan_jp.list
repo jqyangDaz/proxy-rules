@@ -1,0 +1,32 @@
+# Japan Websites (.jp + Pixiv, DMM, Abema, Line, Mercari, Rakuten, DLsite, Nintendo, etc.) (JP VLESS)
+# Source: https://github.com/jqyangDaz/proxy-rules
+# Count: 28
+
+DOMAIN-SUFFIX,jp
+DOMAIN-SUFFIX,pixiv.net
+DOMAIN-SUFFIX,pximg.net
+DOMAIN-SUFFIX,pixiv.org
+DOMAIN-SUFFIX,booth.pm
+DOMAIN-SUFFIX,fanbox.cc
+DOMAIN-SUFFIX,dmm.com
+DOMAIN-SUFFIX,dmm-extension.com
+DOMAIN-SUFFIX,dmmgames.com
+DOMAIN-SUFFIX,abema.tv
+DOMAIN-SUFFIX,abema.io
+DOMAIN-SUFFIX,hayabusa.io
+DOMAIN-SUFFIX,line.me
+DOMAIN-SUFFIX,line-scdn.net
+DOMAIN-SUFFIX,line-apps.com
+DOMAIN-SUFFIX,mercari.com
+DOMAIN-SUFFIX,mercdn.net
+DOMAIN-SUFFIX,rakuten.com
+DOMAIN-SUFFIX,dlsite.com
+DOMAIN-SUFFIX,nintendo.com
+DOMAIN-SUFFIX,nintendo.net
+DOMAIN-SUFFIX,square-enix.com
+DOMAIN-SUFFIX,capcom.com
+DOMAIN-SUFFIX,bandainamcoent.com
+DOMAIN-SUFFIX,toranoana.shop
+DOMAIN-SUFFIX,suruga-ya.com
+DOMAIN-SUFFIX,amiami.com
+DOMAIN-SUFFIX,fc2.com

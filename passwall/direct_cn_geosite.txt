@@ -1,0 +1,2 @@
+geosite:private
+geosite:cn
